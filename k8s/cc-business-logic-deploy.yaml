@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cc-business-logic
+  namespace: cc
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cc-business-logic
+  template:
+    metadata:
+      labels:
+        app: cc-business-logic
+    spec:
+      containers:
+        - name: cc-business-logic
+          image: cc-business-logic
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: cc-business-logic-config

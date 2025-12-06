@@ -23,4 +23,9 @@ echo "Updating configmap $IMAGE_NAME-config"
 kubectl create configmap $IMAGE_NAME-config --from-env-file=.env \
   -n $NAMESPACE -o yaml --dry-run=client | kubectl apply -f -
 
+echo "Deploying cc-business-logic"
+kubectl apply -f k8s/cc-business-logic-deploy.yaml
+kubectl apply -f k8s/cc-business-logic-svc.yaml
+
+
 
