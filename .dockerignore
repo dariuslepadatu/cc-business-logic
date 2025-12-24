@@ -1,4 +1,6 @@
-run-business-logic.sh
+.idea
+target
+HELP.md
 Dockerfile
 README.md
 k8s

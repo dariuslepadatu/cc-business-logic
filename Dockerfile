@@ -1,11 +1,23 @@
-FROM python:3.13-alpine
+FROM eclipse-temurin:25-jdk AS build
 
 WORKDIR /app
 
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+COPY mvnw .
+COPY .mvn .mvn
+COPY pom.xml .
 
-COPY . .
+RUN chmod +x mvnw
+RUN ./mvnw dependency:go-offline
+
+COPY src ./src
+RUN ./mvnw clean package -DskipTests
+
+FROM eclipse-temurin:25-jre
+
+WORKDIR /app
+
+COPY --from=build /app/target/*.jar app.jar
 
 EXPOSE 8000
-CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]
+
+ENTRYPOINT ["java", "-jar", "app.jar"]
