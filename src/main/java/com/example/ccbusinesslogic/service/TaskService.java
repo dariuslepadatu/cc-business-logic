@@ -4,6 +4,7 @@ import com.example.ccbusinesslogic.dto.TaskAssignRequestDTO;
 import com.example.ccbusinesslogic.dto.TaskCreateRequestDTO;
 import com.example.ccbusinesslogic.dto.TaskResponseDTO;
 import com.example.ccbusinesslogic.dto.TaskUpdateRequestDTO;
+import com.example.ccbusinesslogic.exceptions.BadRequestException;
 import com.example.ccbusinesslogic.model.TaskStatus;
 
 public interface TaskService {

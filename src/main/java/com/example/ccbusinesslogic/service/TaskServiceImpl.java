@@ -11,7 +11,8 @@ import com.example.ccbusinesslogic.exceptions.NotFoundException;
 import com.example.ccbusinesslogic.model.Task;
 import com.example.ccbusinesslogic.model.TaskStatus;
 import com.example.ccbusinesslogic.repository.TaskRepository;
-import jakarta.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional;
+
 import org.springframework.stereotype.Service;
 
 @Service
