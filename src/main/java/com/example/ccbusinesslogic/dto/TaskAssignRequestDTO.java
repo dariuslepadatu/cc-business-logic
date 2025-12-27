@@ -2,10 +2,12 @@ package com.example.ccbusinesslogic.dto;
 
 import jakarta.validation.constraints.NotNull;
 
+import java.util.UUID;
+
 public class TaskAssignRequestDTO {
     @NotNull
-    private Long assigneeId;
+    private UUID assigneeId;
 
-    public Long getAssigneeId() { return assigneeId; }
-    public void setAssigneeId(Long assigneeId) { this.assigneeId = assigneeId; }
+    public UUID getAssigneeId() { return assigneeId; }
+    public void setAssigneeId(UUID assigneeId) { this.assigneeId = assigneeId; }
 }

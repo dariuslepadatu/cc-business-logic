@@ -15,6 +15,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import org.springframework.stereotype.Service;
 
+import java.util.UUID;
+
 @Service
 public class TaskServiceImpl implements TaskService {
     private final TaskRepository taskRepository;
@@ -44,7 +46,7 @@ public class TaskServiceImpl implements TaskService {
 
     @Override
     @Transactional
-    public TaskResponseDTO updateDetails(Long taskId, TaskUpdateRequestDTO req) {
+    public TaskResponseDTO updateDetails(UUID taskId, TaskUpdateRequestDTO req) {
         Task t = find(taskId);
         t.setTitle(req.getTitle());
         t.setDescription(req.getDescription());
@@ -58,7 +60,7 @@ public class TaskServiceImpl implements TaskService {
 
     @Override
     @Transactional
-    public TaskResponseDTO assign(Long taskId, TaskAssignRequestDTO req) {
+    public TaskResponseDTO assign(UUID taskId, TaskAssignRequestDTO req) {
         Task t = find(taskId);
         t.setAssigneeId(req.getAssigneeId());
 
@@ -72,7 +74,7 @@ public class TaskServiceImpl implements TaskService {
 
     @Override
     @Transactional
-    public TaskResponseDTO unassign(Long taskId) {
+    public TaskResponseDTO unassign(UUID taskId) {
         Task t = find(taskId);
         t.setAssigneeId(null);
         t.setStatus(TaskStatus.NEASIGNAT);
@@ -84,7 +86,7 @@ public class TaskServiceImpl implements TaskService {
 
     @Override
     @Transactional
-    public TaskResponseDTO changeStatus(Long taskId, TaskStatus newStatus)  throws BadRequestException {
+    public TaskResponseDTO changeStatus(UUID taskId, TaskStatus newStatus)  throws BadRequestException {
         Task t = find(taskId);
 
         // reguli simple
@@ -104,11 +106,11 @@ public class TaskServiceImpl implements TaskService {
 
     @Override
     @Transactional(readOnly = true)
-    public TaskResponseDTO getById(Long taskId) {
+    public TaskResponseDTO getById(UUID taskId) {
         return toResponse(find(taskId));
     }
 
-    private Task find(Long id) {
+    private Task find(UUID id) {
         return taskRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Task inexistent: " + id));
     }

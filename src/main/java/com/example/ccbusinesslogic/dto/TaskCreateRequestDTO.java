@@ -4,12 +4,15 @@ import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
-import org.antlr.v4.runtime.misc.NotNull;
+import jakarta.validation.constraints.NotNull;
+
+
+import java.util.UUID;
 
 public class TaskCreateRequestDTO {
 
     @NotNull
-    private Long projectId;
+    private UUID projectId;
 
     @NotBlank
     @Size(max = 120)
@@ -25,8 +28,8 @@ public class TaskCreateRequestDTO {
     @Min(1) @Max(5)
     private int urgency;
 
-    public Long getProjectId() { return projectId; }
-    public void setProjectId(Long projectId) { this.projectId = projectId; }
+    public UUID getProjectId() { return projectId; }
+    public void setProjectId(UUID projectId) { this.projectId = projectId; }
 
     public String getTitle() { return title; }
     public void setTitle(String title) { this.title = title; }

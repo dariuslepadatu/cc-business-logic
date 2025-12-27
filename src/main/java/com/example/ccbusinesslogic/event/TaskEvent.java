@@ -3,18 +3,19 @@ package com.example.ccbusinesslogic.event;
 import com.example.ccbusinesslogic.model.TaskStatus;
 
 import java.time.Instant;
+import java.util.UUID;
 
 public class TaskEvent {
     private TaskEventType type;
-    private Long taskId;
-    private Long projectId;
+    private UUID taskId;
+    private UUID projectId;
     private TaskStatus status;
-    private Long assigneeId;
+    private UUID assigneeId;
     private Instant occurredAt;
 
     public TaskEvent() {}
 
-    public TaskEvent(TaskEventType type, Long taskId, Long projectId, TaskStatus status, Long assigneeId, Instant occurredAt) {
+    public TaskEvent(TaskEventType type, UUID taskId, UUID projectId, TaskStatus status, UUID assigneeId, Instant occurredAt) {
         this.type = type;
         this.taskId = taskId;
         this.projectId = projectId;
@@ -27,17 +28,17 @@ public class TaskEvent {
     public TaskEventType getType() { return type; }
     public void setType(TaskEventType type) { this.type = type; }
 
-    public Long getTaskId() { return taskId; }
-    public void setTaskId(Long taskId) { this.taskId = taskId; }
+    public UUID getTaskId() { return taskId; }
+    public void setTaskId(UUID taskId) { this.taskId = taskId; }
 
-    public Long getProjectId() { return projectId; }
-    public void setProjectId(Long projectId) { this.projectId = projectId; }
+    public UUID getProjectId() { return projectId; }
+    public void setProjectId(UUID projectId) { this.projectId = projectId; }
 
     public TaskStatus getStatus() { return status; }
     public void setStatus(TaskStatus status) { this.status = status; }
 
-    public Long getAssigneeId() { return assigneeId; }
-    public void setAssigneeId(Long assigneeId) { this.assigneeId = assigneeId; }
+    public UUID getAssigneeId() { return assigneeId; }
+    public void setAssigneeId(UUID assigneeId) { this.assigneeId = assigneeId; }
 
     public Instant getOccurredAt() { return occurredAt; }
     public void setOccurredAt(Instant occurredAt) { this.occurredAt = occurredAt; }

@@ -31,6 +31,12 @@ public class TaskEventProducer {
                 Instant.now()
         );
 
-        kafkaTemplate.send(topic, String.valueOf(task.getId()), event);
+
+        try {
+            kafkaTemplate.send(topic, String.valueOf(task.getId()), event);
+        } catch (Exception e) {
+            System.out.println("--------------> Kafka down, event not sent: " + e);
+        }
+
     }
 }
