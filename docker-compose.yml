@@ -43,32 +43,59 @@ services:
 #    restart: unless-stopped
 
 
+#  kafka:
+#    image: apache/kafka:3.7.0
+#    container_name: kafka
+#    ports:
+#      - "29092:29092"   # host -> kafka (Spring Boot)
+#    expose:
+#      - "9092"          # docker network -> kafka-ui
+#      - "9093"          # controller
+#    environment:
+#      # KRaft (fără ZooKeeper)
+#      CLUSTER_ID: "5L6g3nShT-eMCtK--X86sw"
+#      KAFKA_NODE_ID: 1
+#      KAFKA_PROCESS_ROLES: "broker,controller"
+#      KAFKA_CONTROLLER_QUORUM_VOTERS: "1@kafka:9093"
+#      KAFKA_CONTROLLER_LISTENER_NAMES: "CONTROLLER"
+#      KAFKA_INTER_BROKER_LISTENER_NAME: "PLAINTEXT"
+#
+#      # listeners (intern docker + extern host)
+#      KAFKA_LISTENERS: "PLAINTEXT://0.0.0.0:9092,PLAINTEXT_HOST://0.0.0.0:29092,CONTROLLER://0.0.0.0:9093"
+#      KAFKA_ADVERTISED_LISTENERS: "PLAINTEXT://kafka:9092,PLAINTEXT_HOST://localhost:29092"
+#      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: "PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT,CONTROLLER:PLAINTEXT"
+#
+#      # dev
+#      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+#    volumes:
+#      - kafka_data:/var/lib/kafka/data
+#    restart: unless-stopped
+
   kafka:
     image: apache/kafka:3.7.0
     container_name: kafka
     ports:
-      - "29092:29092"   # host -> kafka (Spring Boot)
-    expose:
-      - "9092"          # docker network -> kafka-ui
-      - "9093"          # controller
+      - "29092:29092"   # pentru aplicații pe host: localhost:29092
+      - "9092:9092"     # intern docker (kafka-ui): kafka:9092
+      - "9093:9093"     # controller (kraft)
     environment:
-      # KRaft (fără ZooKeeper)
-      CLUSTER_ID: "5L6g3nShT-eMCtK--X86sw"
       KAFKA_NODE_ID: 1
       KAFKA_PROCESS_ROLES: "broker,controller"
       KAFKA_CONTROLLER_QUORUM_VOTERS: "1@kafka:9093"
       KAFKA_CONTROLLER_LISTENER_NAMES: "CONTROLLER"
-      KAFKA_INTER_BROKER_LISTENER_NAME: "PLAINTEXT"
 
-      # listeners (intern docker + extern host)
-      KAFKA_LISTENERS: "PLAINTEXT://0.0.0.0:9092,PLAINTEXT_HOST://0.0.0.0:29092,CONTROLLER://0.0.0.0:9093"
-      KAFKA_ADVERTISED_LISTENERS: "PLAINTEXT://kafka:9092,PLAINTEXT_HOST://localhost:29092"
-      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: "PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT,CONTROLLER:PLAINTEXT"
+      # 2 listeners: intern + extern
+      KAFKA_LISTENERS: "INTERNAL://0.0.0.0:9092,EXTERNAL://0.0.0.0:29092,CONTROLLER://0.0.0.0:9093"
+      KAFKA_ADVERTISED_LISTENERS: "INTERNAL://kafka:9092,EXTERNAL://localhost:29092"
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: "INTERNAL:PLAINTEXT,EXTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT"
+      KAFKA_INTER_BROKER_LISTENER_NAME: "INTERNAL"
 
-      # dev
+      # dev convenience
       KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
-    volumes:
-      - kafka_data:/var/lib/kafka/data
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+
     restart: unless-stopped
 
 
@@ -81,7 +108,7 @@ services:
       - "8085:8080"   # UI în browser pe http://localhost:8085
     environment:
       - KAFKA_CLUSTERS_0_NAME=local
-      - KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS=kafka:9092
+      - KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS=kafka:29092
     restart: unless-stopped
 
 volumes:
