@@ -1,7 +1,6 @@
 package com.example.ccbusinesslogic.event;
 
 import com.example.ccbusinesslogic.model.Task;
-import lombok.Value;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Component;
 
