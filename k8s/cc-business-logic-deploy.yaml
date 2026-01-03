@@ -3,6 +3,8 @@ kind: Deployment
 metadata:
   name: cc-business-logic
   namespace: cc
+  labels:
+    app: cc-business-logic
 spec:
   replicas: 1
   selector:
@@ -17,6 +19,23 @@ spec:
         - name: cc-business-logic
           image: cc-business-logic
           imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8000
           envFrom:
             - configMapRef:
                 name: cc-business-logic-config
+
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8000
+            initialDelaySeconds: 20
+            periodSeconds: 20
