@@ -28,7 +28,10 @@ public class TaskEventProducer {
                 task.getProjectId(),
                 task.getStatus(),
                 task.getAssigneeId(),
-                Instant.now()
+                Instant.now(),
+                task.getLastModifiedByUserId(),
+                task.getLastModifiedByUsername()
+
         );
 
 
