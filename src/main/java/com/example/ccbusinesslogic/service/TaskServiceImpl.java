@@ -8,6 +8,7 @@ import com.example.ccbusinesslogic.event.TaskEventProducer;
 import com.example.ccbusinesslogic.event.TaskEventType;
 import com.example.ccbusinesslogic.exceptions.BadRequestException;
 import com.example.ccbusinesslogic.exceptions.NotFoundException;
+import com.example.ccbusinesslogic.identity.UserContext;
 import com.example.ccbusinesslogic.model.Task;
 import com.example.ccbusinesslogic.model.TaskStatus;
 import com.example.ccbusinesslogic.repository.TaskRepository;
@@ -39,6 +40,12 @@ public class TaskServiceImpl implements TaskService {
         t.setStatus(TaskStatus.NEASIGNAT);
         t.setAssigneeId(null);
 
+        t.setCreatedByUserId(UserContext.userId());
+        t.setCreatedByUsername(UserContext.username());
+
+        t.setLastModifiedByUserId(UserContext.userId());
+        t.setLastModifiedByUsername(UserContext.username());
+
         Task saved = taskRepository.save(t);
         eventProducer.publish(TaskEventType.TASK_CREATED, saved);
         return toResponse(saved);
@@ -52,6 +59,9 @@ public class TaskServiceImpl implements TaskService {
         t.setDescription(req.getDescription());
         t.setDifficulty(req.getDifficulty());
         t.setUrgency(req.getUrgency());
+
+        t.setLastModifiedByUserId(UserContext.userId());
+        t.setLastModifiedByUsername(UserContext.username());
 
         Task saved = taskRepository.save(t);
         eventProducer.publish(TaskEventType.TASK_UPDATED, saved);
@@ -67,6 +77,11 @@ public class TaskServiceImpl implements TaskService {
         // dacă e neasignat și vrei să îl treci automat în IN_PROGRES, poți:
         // t.setStatus(TaskStatus.IN_PROGRES);
 
+        t.setLastModifiedByUserId(UserContext.userId());
+        t.setLastModifiedByUsername(UserContext.username());
+        t.setStatus(TaskStatus.IN_PROGRES);
+
+
         Task saved = taskRepository.save(t);
         eventProducer.publish(TaskEventType.TASK_ASSIGNED, saved);
         return toResponse(saved);
@@ -78,6 +93,10 @@ public class TaskServiceImpl implements TaskService {
         Task t = find(taskId);
         t.setAssigneeId(null);
         t.setStatus(TaskStatus.NEASIGNAT);
+
+        t.setLastModifiedByUserId(UserContext.userId());
+        t.setLastModifiedByUsername(UserContext.username());
+
 
         Task saved = taskRepository.save(t);
         eventProducer.publish(TaskEventType.TASK_UNASSIGNED, saved);
@@ -91,11 +110,14 @@ public class TaskServiceImpl implements TaskService {
 
         // reguli simple
         if (newStatus == TaskStatus.IN_PROGRES && t.getAssigneeId() == null) {
-            throw new BadRequestException("Nu poți trece în IN_PROGRES un task neasignat.");
+            throw new BadRequestException("Nu poti trece in IN_PROGRES un task neasignat.");
         }
 
-        // (opțional) reguli de tranziție mai stricte:
         validateTransition(t.getStatus(), newStatus);
+
+        t.setLastModifiedByUserId(UserContext.userId());
+        t.setLastModifiedByUsername(UserContext.username());
+
 
         t.setStatus(newStatus);
 
@@ -134,6 +156,12 @@ public class TaskServiceImpl implements TaskService {
         r.setAssigneeId(t.getAssigneeId());
         r.setCreatedAt(t.getCreatedAt());
         r.setUpdatedAt(t.getUpdatedAt());
+
+        r.setCreatedByUserId(t.getCreatedByUserId());
+        r.setCreatedByUsername(t.getCreatedByUsername());
+        r.setLastModifiedByUserId(t.getLastModifiedByUserId());
+        r.setLastModifiedByUsername(t.getLastModifiedByUsername());
+
         return r;
     }
 
