@@ -30,7 +30,7 @@ public class TaskController {
         return taskService.getById(id);
     }
 
-    @PutMapping("/{id}")
+    @PutMapping("/update/{id}")
     public TaskResponseDTO updateDetails(@PathVariable UUID id, @Valid @RequestBody TaskUpdateRequestDTO req) {
         return taskService.updateDetails(id, req);
     }

@@ -17,6 +17,12 @@ public class TaskResponseDTO {
     private Instant createdAt;
     private Instant updatedAt;
 
+    private UUID createdByUserId;
+    private String createdByUsername;
+
+    private UUID lastModifiedByUserId;
+    private String lastModifiedByUsername;
+
 
     public UUID getId() { return id; }
     public void setId(UUID id) { this.id = id; }
@@ -47,4 +53,16 @@ public class TaskResponseDTO {
 
     public Instant getUpdatedAt() { return updatedAt; }
     public void setUpdatedAt(Instant updatedAt) { this.updatedAt = updatedAt; }
+
+    public UUID getCreatedByUserId() { return createdByUserId; }
+    public void setCreatedByUserId(UUID createdByUserId) { this.createdByUserId = createdByUserId; }
+
+    public String getCreatedByUsername() { return createdByUsername; }
+    public void setCreatedByUsername(String createdByUsername) { this.createdByUsername = createdByUsername; }
+
+    public UUID getLastModifiedByUserId() { return lastModifiedByUserId; }
+    public void setLastModifiedByUserId(UUID lastModifiedByUserId) { this.lastModifiedByUserId = lastModifiedByUserId; }
+
+    public String getLastModifiedByUsername() { return lastModifiedByUsername; }
+    public void setLastModifiedByUsername(String lastModifiedByUsername) { this.lastModifiedByUsername = lastModifiedByUsername; }
 }

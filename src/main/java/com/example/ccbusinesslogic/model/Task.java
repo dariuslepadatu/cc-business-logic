@@ -49,6 +49,19 @@ public class Task {
         this.updatedAt = Instant.now();
     }
 
+    @Column(name = "created_by_user_id", nullable = false)
+    private UUID createdByUserId;
+
+    @Column(name = "created_by_username", nullable = false, length = 100)
+    private String createdByUsername;
+
+    @Column(name = "last_modified_by_user_id")
+    private UUID lastModifiedByUserId;
+
+    @Column(name = "last_modified_by_username")
+    private String lastModifiedByUsername;
+
+
     // getters/setters
 
     public UUID getId() { return id; }
@@ -75,4 +88,36 @@ public class Task {
 
     public Instant getCreatedAt() { return createdAt; }
     public Instant getUpdatedAt() { return updatedAt; }
+
+    public UUID getCreatedByUserId() {
+        return createdByUserId;
+    }
+
+    public void setCreatedByUserId(UUID createdByUserId) {
+        this.createdByUserId = createdByUserId;
+    }
+
+    public String getCreatedByUsername() {
+        return createdByUsername;
+    }
+
+    public void setCreatedByUsername(String createdByUsername) {
+        this.createdByUsername = createdByUsername;
+    }
+
+    public String getLastModifiedByUsername() {
+        return lastModifiedByUsername;
+    }
+
+    public void setLastModifiedByUsername(String lastModifiedByUsername) {
+        this.lastModifiedByUsername = lastModifiedByUsername;
+    }
+
+    public UUID getLastModifiedByUserId() {
+        return lastModifiedByUserId;
+    }
+
+    public void setLastModifiedByUserId(UUID lastModifiedByUserId) {
+        this.lastModifiedByUserId = lastModifiedByUserId;
+    }
 }

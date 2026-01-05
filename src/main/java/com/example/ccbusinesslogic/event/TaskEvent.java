@@ -1,5 +1,8 @@
 package com.example.ccbusinesslogic.event;
 
+
+
+
 import com.example.ccbusinesslogic.model.TaskStatus;
 
 import java.time.Instant;
@@ -13,18 +16,23 @@ public class TaskEvent {
     private UUID assigneeId;
     private Instant occurredAt;
 
+    private UUID actorUserId;
+    private String actorUsername;
+
     public TaskEvent() {}
 
-    public TaskEvent(TaskEventType type, UUID taskId, UUID projectId, TaskStatus status, UUID assigneeId, Instant occurredAt) {
+    public TaskEvent(TaskEventType type, UUID taskId, UUID projectId, TaskStatus status,
+                     UUID assigneeId, Instant occurredAt, UUID actorUserId, String actorUsername) {
         this.type = type;
         this.taskId = taskId;
         this.projectId = projectId;
         this.status = status;
         this.assigneeId = assigneeId;
         this.occurredAt = occurredAt;
+        this.actorUserId = actorUserId;
+        this.actorUsername = actorUsername;
     }
 
-    // getters/setters
     public TaskEventType getType() { return type; }
     public void setType(TaskEventType type) { this.type = type; }
 
@@ -42,4 +50,34 @@ public class TaskEvent {
 
     public Instant getOccurredAt() { return occurredAt; }
     public void setOccurredAt(Instant occurredAt) { this.occurredAt = occurredAt; }
+
+    @Override
+    public String toString() {
+        return "TaskEvent{" +
+                "type=" + type +
+                ", taskId=" + taskId +
+                ", projectId=" + projectId +
+                ", status=" + status +
+                ", assigneeId=" + assigneeId +
+                ", occurredAt=" + occurredAt +
+                ", actorUserId=" + actorUserId +
+                ", actorUsername='" + actorUsername + '\'' +
+                '}';
+    }
+
+    public UUID getActorUserId() {
+        return actorUserId;
+    }
+
+    public void setActorUserId(UUID actorUserId) {
+        this.actorUserId = actorUserId;
+    }
+
+    public String getActorUsername() {
+        return actorUsername;
+    }
+
+    public void setActorUsername(String actorUsername) {
+        this.actorUsername = actorUsername;
+    }
 }
