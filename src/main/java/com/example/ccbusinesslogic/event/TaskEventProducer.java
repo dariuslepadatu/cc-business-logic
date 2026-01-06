@@ -3,7 +3,6 @@ package com.example.ccbusinesslogic.event;
 import com.example.ccbusinesslogic.model.Task;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Component;
-
 import java.time.Instant;
 
 @Component
