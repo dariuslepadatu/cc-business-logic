@@ -1,7 +1,6 @@
 package com.example.ccbusinesslogic.dto;
 
 import jakarta.validation.constraints.NotNull;
-
 import java.util.UUID;
 
 public class TaskAssignRequestDTO {
