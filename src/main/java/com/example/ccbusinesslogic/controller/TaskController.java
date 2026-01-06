@@ -8,6 +8,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
+import java.util.List;
+
 
 @RestController
 @RequestMapping("/api/tasks")
@@ -23,6 +25,11 @@ public class TaskController {
     @ResponseStatus(HttpStatus.CREATED)
     public TaskResponseDTO create(@Valid @RequestBody TaskCreateRequestDTO req) {
         return taskService.create(req);
+    }
+
+    @GetMapping
+    public List<TaskResponseDTO> listAll() {
+        return taskService.listAll();
     }
 
     @GetMapping("/{id}")

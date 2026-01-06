@@ -8,6 +8,7 @@ import com.example.ccbusinesslogic.exceptions.BadRequestException;
 import com.example.ccbusinesslogic.model.TaskStatus;
 
 import java.util.UUID;
+import java.util.List;
 
 public interface TaskService {
     TaskResponseDTO create(TaskCreateRequestDTO req);
@@ -16,4 +17,5 @@ public interface TaskService {
     TaskResponseDTO unassign(UUID taskId);
     TaskResponseDTO changeStatus(UUID taskId, TaskStatus newStatus) throws BadRequestException;
     TaskResponseDTO getById(UUID taskId);
+    List<TaskResponseDTO> listAll();
 }

@@ -17,6 +17,8 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.util.UUID;
+import java.util.List;
+
 
 @Service
 public class TaskServiceImpl implements TaskService {
@@ -124,6 +126,15 @@ public class TaskServiceImpl implements TaskService {
         Task saved = taskRepository.save(t);
         eventProducer.publish(TaskEventType.TASK_STATUS_CHANGED, saved);
         return toResponse(saved);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<TaskResponseDTO> listAll() {
+        return taskRepository.findAll()
+                .stream()
+                .map(this::toResponse)
+                .toList();
     }
 
     @Override
