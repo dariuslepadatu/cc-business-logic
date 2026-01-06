@@ -4,7 +4,7 @@ metadata:
   name: cc-business-logic
   namespace: cc
   labels:
-    release: cc-stack   
+    release: cc-stack    
 spec:
   selector:
     matchLabels:
