@@ -31,7 +31,9 @@ public class IdentityAuthFilter extends OncePerRequestFilter {
         String path = request.getRequestURI();
 
         // lasă swagger/public endpoints fără auth
-        if (path.startsWith("/swagger-ui") || path.startsWith("/v3/api-docs")) {
+        if (path.startsWith("/actuator/")
+                || path.startsWith("/swagger-ui")
+                || path.startsWith("/v3/api-docs")) {
             filterChain.doFilter(request, response);
             return;
         }
