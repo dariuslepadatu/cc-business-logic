@@ -13,9 +13,7 @@ import com.example.ccbusinesslogic.model.Task;
 import com.example.ccbusinesslogic.model.TaskStatus;
 import com.example.ccbusinesslogic.repository.TaskRepository;
 import org.springframework.transaction.annotation.Transactional;
-
 import org.springframework.stereotype.Service;
-
 import java.util.UUID;
 
 @Service
